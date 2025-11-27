@@ -6,9 +6,9 @@ function RegisterForm() {
     const data = useActionData() as RegisterActionData | undefined;
     const navigation = useNavigation();
     const isRegistering = navigation.state === 'submitting';
-
     const errors = data?.errors || {};
     const oldValues = data?.values || {};
+    const nodeErrors = data?.errorsNode;
 
     return (
         <section className="vh-100" style={{ backgroundColor: "#eee" }}>
@@ -25,6 +25,12 @@ function RegisterForm() {
                                         {data && errors && (
                                             <p style={{ color: 'red' }}>Form has some errors!!</p>
                                         )}
+                                        {
+                                            nodeErrors && errors && (
+                                                <p style={{ color: 'red' }}>{nodeErrors}</p>
+
+                                            )
+                                        }
 
                                         <Form className="mx-1 mx-md-4" method="POST">
 

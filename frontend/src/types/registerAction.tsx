@@ -8,6 +8,7 @@ export type RegisterErrors = {
 
 export type RegisterActionData = {
     errors?: RegisterErrors;
+    errorsNode?: string,
     values?: {
         name?: string;
         email?: string;

@@ -1,6 +1,15 @@
 import classes from "./LoginForm.module.css";
 
+import type { userActionData } from "../types/loginActions";
+
+import { Form, useActionData, useNavigation, Link } from "react-router-dom";
+
+
 export default function LoginForm() {
+    const data = useActionData() as userActionData | undefined;
+    const navigation = useNavigation();
+    const isLogin = navigation.state === 'submitting';
+
     return (
         <section className="vh-100">
             <div className={`container-fluid ${classes.hCustom}`}>
@@ -10,37 +19,51 @@ export default function LoginForm() {
                             className="img-fluid" alt="Sample image" />
                     </div>
                     <div className="col-md-8 col-lg-6 col-xl-4 offset-xl-1">
-                        <form>
+                        <Form method="POST">
+
                             <div className="d-flex flex-row align-items-center justify-content-center justify-content-lg-start">
                                 <p className="lead fw-normal mb-0 me-3">Sign in with</p>
-                                <button type="button" data-mdb-button-init data-mdb-ripple-init className="btn btn-primary btn-floating mx-1">
+                                <a href="https://www.facebook.com/" target="_blank" data-mdb-button-init data-mdb-ripple-init className="btn btn-primary btn-floating mx-1">
                                     <i className="fab fa-facebook-f"></i>
-                                </button>
+                                </a>
 
-                                <button type="button" data-mdb-button-init data-mdb-ripple-init className="btn btn-primary btn-floating mx-1">
+                                <a href="https://x.com/" target="_blank" data-mdb-button-init data-mdb-ripple-init className="btn btn-primary btn-floating mx-1">
                                     <i className="fab fa-twitter"></i>
-                                </button>
+                                </a>
 
-                                <button type="button" data-mdb-button-init data-mdb-ripple-init className="btn btn-primary btn-floating mx-1">
+                                <a href="https://linkedin.com/" target="_blank" data-mdb-button-init data-mdb-ripple-init className="btn btn-primary btn-floating mx-1">
                                     <i className="fab fa-linkedin-in"></i>
-                                </button>
+                                </a>
                             </div>
 
                             <div className={`d-flex align-items-center my-4 ${classes.divider}`}>
                                 <p className="text-center fw-bold mx-3 mb-0">Or</p>
                             </div>
+                            {data?.errors?.general && (
+                                <p>{data.errors.general}</p>
+                            )}
 
                             <div data-mdb-input-init className="form-outline mb-4">
                                 <input type="email" id="form3Example3" className="form-control form-control-lg"
-                                    placeholder="Enter a valid email address" />
+                                    placeholder="Enter a valid email address" name="email" defaultValue={data?.values?.email} />
                                 <label className="form-label" htmlFor="form3Example3">Email address</label>
+                                {
+                                    data?.errors?.email && (
+                                        <p style={{ color: 'red' }}>{data.errors.email}</p>
+                                    )
+                                }
                             </div>
 
 
                             <div data-mdb-input-init className="form-outline mb-3">
                                 <input type="password" id="form3Example4" className="form-control form-control-lg"
-                                    placeholder="Enter password" />
+                                    placeholder="Enter password" name="password" />
                                 <label className="form-label" htmlFor="form3Example4">Password</label>
+                                {
+                                    data?.errors?.password && (
+                                        <p style={{ color: 'red' }}>{data.errors.password}</p>
+                                    )
+                                }
                             </div>
 
                             <div className="d-flex justify-content-between align-items-center">
@@ -55,13 +78,20 @@ export default function LoginForm() {
                             </div>
 
                             <div className="text-center text-lg-start mt-4 pt-2">
-                                <button type="button" data-mdb-button-init data-mdb-ripple-init className="btn btn-primary btn-lg"
-                                    style={{ paddingLeft: "2.5rem", paddingRight: "2.5rem" }}>Login</button>
-                                <p className="small fw-bold mt-2 pt-1 mb-0">Don't have an account? <a href="#!"
-                                    className="link-danger">Register</a></p>
+                                <button
+                                    disabled={isLogin}
+                                    data-mdb-button-init data-mdb-ripple-init className="btn btn-primary btn-lg"
+                                    style={{ paddingLeft: "2.5rem", paddingRight: "2.5rem" }}>
+                                    {
+                                        isLogin ? '...' : 'Login'
+                                    }
+                                </button>
+
+                                <p className="small fw-bold mt-2 pt-1 mb-0">Don't have an account? <Link to='/register'
+                                    className="link-danger">Register</Link></p>
                             </div>
 
-                        </form>
+                        </Form>
                     </div>
                 </div>
             </div>

@@ -2,10 +2,11 @@ import express from 'express';
 import bodyParser from 'body-parser';
 import mongoose from 'mongoose';
 import { registerRouter } from './routes/register.js';
+import { loginRouter } from './routes/auth.js';
 
 const app = express();
 
-const MONGODB_URI = `mongodb+srv://${process.MONGO_USER}:${process.MONGO_PW}@node-training-mongoose.bvrcyfc.mongodb.net/${process.MONGO_DB}`;
+const MONGODB_URI = `mongodb+srv://${process.env.MONGO_USER}:${process.env.MONGO_PW}@node-training-mongoose.bvrcyfc.mongodb.net/${process.env.MONGO_DB}`;
 
 app.use(bodyParser.json());
 app.use((req, res, next) => {
@@ -18,6 +19,7 @@ app.use((req, res, next) => {
 
 
 app.use(registerRouter);
+app.use(loginRouter);
 
 
 mongoose.connect(MONGODB_URI)

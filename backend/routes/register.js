@@ -1,7 +1,9 @@
 import express from 'express';
-import { check, body } from 'express-validator'
+import { check, body } from 'express-validator';
 
 import { getSignup, postSignup } from '../controllers/register.js';
+
+import { User } from '../models/user.js';
 
 const router = express.Router();
 router.get('/register', getSignup);
@@ -10,20 +12,24 @@ router.post('/register', [
     body('name')
         .isLength({ min: 2 })
         .trim()
-        .isAlphanumeric()
-        .withMessage("Name must be atleast 2 characters long"),
+        .isAlphanumeric(),
 
     body('email')
         .isEmail()
         .trim()
-        .withMessage('Please enter a valid email.')
-        .normalizeEmail(),
+        .custom((value, { req }) => {
+
+            return User.findOne({ email: value }).then(userEmail => {
+                if (userEmail) {
+                    return Promise.reject(' Email Already exsist, Please enter a different Email')
+                }
+                return true;
+            })
+        }),
 
     body('password')
         .trim()
-        .isLength({ min: 3 })
-        .isAlphanumeric()
-        .withMessage('Please enter a password with only numbers and text and at least 5 characters.'),
+        .isLength({ min: 3 }),
 
     body('confirmPassword')
         .custom((value, { req }) => {
@@ -32,12 +38,10 @@ router.post('/register', [
             }
             return true;
         })
-        .trim()
-        .withMessage('Please enter a password with only numbers and text and at least 5 characters.')
-],
+        .trim(),
 
     postSignup
-
+]
 
 );
 

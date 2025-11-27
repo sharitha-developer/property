@@ -9,9 +9,9 @@ export default async function registerAction({ request }: ActionFunctionArgs) {
     const form = await request.formData();
 
     const name = form.get("name") as string;
-    const email: string = form.get("email") as string;
-    const password: string = form.get("password") as string;
-    const confirmPassword: string = form.get("confirmPassword") as string;
+    const email = form.get("email") as string;
+    const password = form.get("password") as string;
+    const confirmPassword = form.get("confirmPassword") as string;
 
     if (!name || name.trim().length === 0) {
         errors.name = "Name field is required";
@@ -28,7 +28,7 @@ export default async function registerAction({ request }: ActionFunctionArgs) {
 
     if (!password || password.trim().length === 0) {
         errors.password = "Password field is required";
-    } else if (password.length < 2) {
+    } else if (password.length < 3) {
         errors.password = "password should be minimum of 3 characters"
     }
 
@@ -46,18 +46,21 @@ export default async function registerAction({ request }: ActionFunctionArgs) {
         }
     }
 
-
     const userData = { name, email, password, confirmPassword }
-
-    if (userData.password !== userData.confirmPassword) {
-        return { error: "Passwords do not Match" }
-    }
 
     const response = await fetch('http://localhost:3000/register', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify(userData),
-    })
+    });
+
+    if (response.status === 422) {
+        const data = await response.json();
+
+        return {
+            errorsNode: data.errors[0].msg
+        }
+    }
 
     if (!response.ok) {
         return { error: "Registration failed" }

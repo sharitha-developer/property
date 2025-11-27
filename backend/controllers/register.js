@@ -8,8 +8,8 @@ export const getSignup = (req, res, next) => {
     res.json({
         message: "all good"
     })
-
 }
+
 export const postSignup = (req, res, next) => {
     const name = req.body.name;
     const email = req.body.email;
@@ -18,11 +18,8 @@ export const postSignup = (req, res, next) => {
     const errors = validationResult(req);
 
     if (!errors.isEmpty()) {
-        return res.status(422).json({
-            message: "validation failed",
-            errors: errors,
-            oldInput: req.body
-        });
+
+        return res.status(422).json(errors);
     }
     bcrypt
         .hash(password, 12)
