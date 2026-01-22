@@ -21,24 +21,6 @@ export default function LoginForm() {
                     <div className="col-md-8 col-lg-6 col-xl-4 offset-xl-1">
                         <Form method="POST">
 
-                            <div className="d-flex flex-row align-items-center justify-content-center justify-content-lg-start">
-                                <p className="lead fw-normal mb-0 me-3">Sign in with</p>
-                                <a href="https://www.facebook.com/" target="_blank" data-mdb-button-init data-mdb-ripple-init className="btn btn-primary btn-floating mx-1">
-                                    <i className="fab fa-facebook-f"></i>
-                                </a>
-
-                                <a href="https://x.com/" target="_blank" data-mdb-button-init data-mdb-ripple-init className="btn btn-primary btn-floating mx-1">
-                                    <i className="fab fa-twitter"></i>
-                                </a>
-
-                                <a href="https://linkedin.com/" target="_blank" data-mdb-button-init data-mdb-ripple-init className="btn btn-primary btn-floating mx-1">
-                                    <i className="fab fa-linkedin-in"></i>
-                                </a>
-                            </div>
-
-                            <div className={`d-flex align-items-center my-4 ${classes.divider}`}>
-                                <p className="text-center fw-bold mx-3 mb-0">Or</p>
-                            </div>
                             {data?.errors?.general && (
                                 <p>{data.errors.general}</p>
                             )}
@@ -69,7 +51,8 @@ export default function LoginForm() {
                             <div className="d-flex justify-content-between align-items-center">
 
                                 <div className="form-check mb-0">
-                                    <input className="form-check-input me-2" type="checkbox" value="" id="form2Example3" />
+
+                                    <input className="form-check-input me-2" id="form2Example3" type="checkbox" name="rememberMe" />
                                     <label className="form-check-label" htmlFor="form2Example3">
                                         Remember me
                                     </label>

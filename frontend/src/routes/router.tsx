@@ -5,9 +5,12 @@ import LoginPage from '../pages/LoginPage';
 import Register from '../pages/Register';
 import registerAction from '../routes/registerAction';
 import loginAction from '../routes/loginAction';
-import { tokenLoader } from '../util/auth';
-import { Logout as logoutAction } from '../pages/Logout';
+import authLoader from '../util/auth';
+import { logoutAction } from '../pages/Logout';
 import ErrorPage from '../pages/Error';
+import HomePage from '../pages/HomePage';
+import AboutPage from '../pages/AboutPage';
+import PropertiesPage from '../pages/PropertiesPage';
 
 
 const router = createBrowserRouter([
@@ -16,12 +19,17 @@ const router = createBrowserRouter([
         element: <Root />,
         errorElement: <ErrorPage />,
         id: 'root',
-        loader: tokenLoader,
+        loader: authLoader,
         children: [
+            {
+                index: true,
+                element: <HomePage />,
+            },
             {
                 path: 'login',
                 element: React.createElement(LoginPage),
-                action: loginAction
+                action: loginAction,
+                //loader: ifLogged
 
             }, {
                 path: 'register',
@@ -30,7 +38,19 @@ const router = createBrowserRouter([
             }, {
                 path: 'logout',
                 action: logoutAction
-            }
+            },
+            {
+                path: 'about',
+                element: <AboutPage />,
+
+            },
+            {
+                path: 'properties',
+                element: <PropertiesPage />,
+
+            },
+
+
         ]
     }
 
